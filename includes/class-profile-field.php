@@ -18,6 +18,36 @@ class User_Department_Profile_Field {
 	public static function init() {
 		add_action( 'show_user_profile', array( __CLASS__, 'render' ) );
 		add_action( 'edit_user_profile', array( __CLASS__, 'render' ) );
+		add_action( 'personal_options_update', array( __CLASS__, 'save' ) );
+		add_action( 'edit_user_profile_update', array( __CLASS__, 'save' ) );
+	}
+
+	public static function save( $user_id ) {
+		if ( ! current_user_can( 'edit_user', $user_id ) ) {
+			return;
+		}
+
+		if ( ! isset( $_POST[ self::NONCE_NAME ] )
+			|| ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST[ self::NONCE_NAME ] ) ), self::NONCE_ACTION )
+		) {
+			return;
+		}
+
+		if ( ! isset( $_POST[ self::META_KEY ] ) ) {
+			return;
+		}
+
+		$submitted = sanitize_key( wp_unslash( $_POST[ self::META_KEY ] ) );
+		$allowed   = array_keys( self::get_departments() );
+
+		if ( '' === $submitted ) {
+			delete_user_meta( $user_id, self::META_KEY );
+			return;
+		}
+
+		if ( in_array( $submitted, $allowed, true ) ) {
+			update_user_meta( $user_id, self::META_KEY, $submitted );
+		}
 	}
 
 	public static function get_departments() {
