@@ -21,7 +21,9 @@ define( 'USER_DEPARTMENT_VERSION', '0.1.0' );
 define( 'USER_DEPARTMENT_FILE', __FILE__ );
 define( 'USER_DEPARTMENT_PATH', plugin_dir_path( __FILE__ ) );
 
+require_once USER_DEPARTMENT_PATH . 'includes/class-profile-field.php';
+
 function user_department_bootstrap() {
-	// Feature modules load here as the plugin grows.
+	User_Department_Profile_Field::init();
 }
 add_action( 'plugins_loaded', 'user_department_bootstrap' );
