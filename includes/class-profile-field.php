@@ -51,14 +51,7 @@ class User_Department_Profile_Field {
 	}
 
 	public static function get_departments() {
-		return array(
-			'management' => __( 'Management', 'user-department' ),
-			'designer'   => __( 'Designer', 'user-department' ),
-			'developer'  => __( 'Developer', 'user-department' ),
-			'seo-team'   => __( 'SEO Team', 'user-department' ),
-			'finance'    => __( 'Finance', 'user-department' ),
-			'operations' => __( 'Operations', 'user-department' ),
-		);
+		return User_Department_Settings::get_departments();
 	}
 
 	public static function render( $user ) {
