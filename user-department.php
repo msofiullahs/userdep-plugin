@@ -23,9 +23,11 @@ define( 'USER_DEPARTMENT_PATH', plugin_dir_path( __FILE__ ) );
 
 require_once USER_DEPARTMENT_PATH . 'includes/class-profile-field.php';
 require_once USER_DEPARTMENT_PATH . 'includes/class-users-list.php';
+require_once USER_DEPARTMENT_PATH . 'includes/class-settings.php';
 
 function user_department_bootstrap() {
 	User_Department_Profile_Field::init();
 	User_Department_Users_List::init();
+	User_Department_Settings::init();
 }
 add_action( 'plugins_loaded', 'user_department_bootstrap' );
